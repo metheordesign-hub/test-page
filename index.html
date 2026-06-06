@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Para o meu filho</title>
+<style>
+  body { margin:0; height:100vh; display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(135deg,#1a1a2e,#16213e); font-family:'Comic Sans MS',sans-serif; overflow:hidden; }
+  #link { font-size:2rem; color:#fff; text-decoration:underline; cursor:pointer;
+    padding:1rem 2rem; border-radius:12px; transition:transform .2s; }
+  #link:hover { transform:scale(1.1); }
+  #mensagem { display:none; font-size:4rem; font-weight:bold; text-align:center;
+    animation:rainbow 3s linear infinite, pulse 1.2s ease-in-out infinite; }
+  @keyframes rainbow {
+    0%{color:#ff0066}20%{color:#ff9900}40%{color:#ffee00}
+    60%{color:#33ff66}80%{color:#3399ff}100%{color:#cc33ff} }
+  @keyframes pulse {
+    0%,100%{transform:scale(1) rotate(-2deg)} 50%{transform:scale(1.15) rotate(2deg)} }
+  .coracao { position:absolute; font-size:2rem; animation:subir 4s linear forwards; pointer-events:none; }
+  @keyframes subir { 0%{transform:translateY(0) scale(.5);opacity:1}
+    100%{transform:translateY(-100vh) scale(1.5);opacity:0} }
+</style>
+</head>
+<body>
+  <a id="link" onclick="mostrar()">Clica aqui 💛</a>
+  <div id="mensagem">adoro o meu filho</div>
+<script>
+  function mostrar(){
+    document.getElementById('link').style.display='none';
+    document.getElementById('mensagem').style.display='block';
+    setInterval(criarCoracao,200);
+  }
+  function criarCoracao(){
+    const c=document.createElement('div'); c.className='coracao';
+    c.textContent=['❤️','💛','💙','💚','💜','🧡'][Math.floor(Math.random()*6)];
+    c.style.left=Math.random()*100+'vw'; c.style.bottom='0';
+    document.body.appendChild(c); setTimeout(()=>c.remove(),4000);
+  }
+</script>
+</body>
+</html>
